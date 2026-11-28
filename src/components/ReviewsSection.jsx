@@ -34,7 +34,7 @@ export default function ReviewsSection() {
       rating: 5,
       review:
         'As someone meticulous about bean provenance, knowing their Arabica is shade-grown at 1,800m altitude and roasted in 5kg micro-batches makes all the difference in cup acidity and aroma.',
-      date: 'Visited Kochi Flagship',
+      date: 'Verified Coffee Enthusiast',
       favoriteItem: 'V60 Ethiopian Yirgacheffe',
     },
     {
@@ -45,7 +45,7 @@ export default function ReviewsSection() {
       rating: 5,
       review:
         'The Iced Berry Latte is a revelation—natural berry coulis paired with cold-pressed oat milk. The presentation, the branding, and the staff warmth make 8itcafe an absolute benchmark.',
-      date: 'Visited Bangalore Lounge',
+      date: 'Visited Kottakkal Cafe',
       favoriteItem: 'Iced Berry Latte',
     },
   ];

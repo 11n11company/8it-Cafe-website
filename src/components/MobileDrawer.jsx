@@ -1,12 +1,11 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, MapPin, Clock, Phone } from 'lucide-react';
-import { InstagramIcon, FacebookIcon, TwitterIcon } from './SocialIcons';
 import { useCafe } from '../context/CafeContext';
 import { BRAND_INFO } from '../data/coffeeData';
 
 export default function MobileDrawer() {
-  const { isMobileMenuOpen, setIsMobileMenuOpen, setIsCartOpen, setIsMenuModalOpen } = useCafe();
+  const { isMobileMenuOpen, setIsMobileMenuOpen, setIsMenuModalOpen } = useCafe();
 
   const handleLinkClick = (id) => {
     setIsMobileMenuOpen(false);
@@ -83,7 +82,7 @@ export default function MobileDrawer() {
             <div className="pt-6 border-t border-[#003B29]/10 space-y-4 text-xs text-[#566E61]">
               <div className="flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 text-[#004B32] flex-shrink-0 mt-0.5" />
-                <span>124 Roaster Street, Arts District, Bengaluru</span>
+                <span>{BRAND_INFO.address}</span>
               </div>
               <div className="flex items-start gap-2.5">
                 <Clock className="w-4 h-4 text-[#004B32] flex-shrink-0 mt-0.5" />
@@ -92,18 +91,6 @@ export default function MobileDrawer() {
               <div className="flex items-start gap-2.5">
                 <Phone className="w-4 h-4 text-[#004B32] flex-shrink-0 mt-0.5" />
                 <span>{BRAND_INFO.phone}</span>
-              </div>
-
-              <div className="flex items-center gap-4 pt-2 text-[#003B29]">
-                <a href={BRAND_INFO.socials.instagram} target="_blank" rel="noreferrer" aria-label="Instagram">
-                  <InstagramIcon className="w-4 h-4" />
-                </a>
-                <a href={BRAND_INFO.socials.facebook} target="_blank" rel="noreferrer" aria-label="Facebook">
-                  <FacebookIcon className="w-4 h-4" />
-                </a>
-                <a href={BRAND_INFO.socials.twitter} target="_blank" rel="noreferrer" aria-label="Twitter">
-                  <TwitterIcon className="w-4 h-4" />
-                </a>
               </div>
             </div>
           </motion.aside>

@@ -1,6 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Search, X, Plus, Coffee } from 'lucide-react';
+import { Search, X, Plus } from 'lucide-react';
 import { useCafe } from '../context/CafeContext';
 import { FAN_FAVORITES, FULL_MENU } from '../data/coffeeData';
 

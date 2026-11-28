@@ -1,12 +1,11 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, Check } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { useCafe } from '../context/CafeContext';
 import { FAN_FAVORITES } from '../data/coffeeData';
 
 export default function ProductsSection() {
   const { addToCart, setIsMenuModalOpen } = useCafe();
-  const [activeFilter, setActiveFilter] = useState('all');
 
   const productsList = [
     {
@@ -72,10 +71,6 @@ export default function ProductsSection() {
     addToCart(item);
   };
 
-  const filteredProducts = activeFilter === 'all'
-    ? productsList
-    : productsList.filter((p) => p.filterType === activeFilter);
-
   return (
     <section
       id="products"
@@ -119,7 +114,7 @@ export default function ProductsSection() {
             THE 4 HERO CARDS: Clean, Balanced 2x2 Showcase (NO banner images!)
             ============================================================== */}
         <div className="w-full max-w-[1060px] grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-7 mb-12">
-          {filteredProducts.map((card, idx) => (
+          {productsList.map((card, idx) => (
             <motion.div
               key={card.id}
               initial={{ opacity: 0, y: 20 }}

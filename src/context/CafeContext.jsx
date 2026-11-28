@@ -1,5 +1,4 @@
 import React, { createContext, useContext, useState } from 'react';
-import { FAN_FAVORITES, FULL_MENU } from '../data/coffeeData';
 
 const CafeContext = createContext();
 
@@ -87,5 +86,6 @@ export function CafeProvider({ children }) {
   );
 }
 
+// oxlint-disable-next-line react/only-export-components
 export const useCafe = () => useContext(CafeContext);
 
