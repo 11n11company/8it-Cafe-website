@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, Leaf, Sparkles, Coffee, Droplets, Check } from 'lucide-react';
+import { ArrowRight, Leaf, Check } from 'lucide-react';
 import { useCafe } from '../context/CafeContext';
 import { FAN_FAVORITES } from '../data/coffeeData';
 
@@ -164,62 +164,6 @@ export default function ProductsSection() {
             </motion.div>
           ))}
         </div>
-
-        {/* ==============================================================
-            CHICK BUCK STYLE VALUE PILLARS (Replaces top & bottom images!)
-            ============================================================== */}
-        <motion.div
-          initial={{ opacity: 0, y: 15 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.45, delay: 0.2 }}
-          className="w-full max-w-[1060px] grid grid-cols-1 sm:grid-cols-3 gap-4 mb-10"
-        >
-          {/* Pillar 1 */}
-          <div className="flex items-center gap-3.5 p-4 rounded-2xl bg-white/75 border border-[#003B29]/10 shadow-sm backdrop-blur-sm">
-            <div className="w-10 h-10 rounded-full bg-[#004B32]/10 text-[#004B32] flex items-center justify-center flex-shrink-0">
-              <Coffee className="w-5 h-5" />
-            </div>
-            <div>
-              <span className="font-heading font-black text-sm text-[#003B29] block">
-                100% Arabica
-              </span>
-              <span className="text-xs text-[#566E61]">
-                Single-origin beans, 204°C micro-roast
-              </span>
-            </div>
-          </div>
-
-          {/* Pillar 2 */}
-          <div className="flex items-center gap-3.5 p-4 rounded-2xl bg-white/75 border border-[#003B29]/10 shadow-sm backdrop-blur-sm">
-            <div className="w-10 h-10 rounded-full bg-[#004B32]/10 text-[#004B32] flex items-center justify-center flex-shrink-0">
-              <Droplets className="w-5 h-5" />
-            </div>
-            <div>
-              <span className="font-heading font-black text-sm text-[#003B29] block">
-                18h Cold-Steep
-              </span>
-              <span className="text-xs text-[#566E61]">
-                Slow-melt crystal ice, zero bitterness
-              </span>
-            </div>
-          </div>
-
-          {/* Pillar 3 */}
-          <div className="flex items-center gap-3.5 p-4 rounded-2xl bg-white/75 border border-[#003B29]/10 shadow-sm backdrop-blur-sm">
-            <div className="w-10 h-10 rounded-full bg-[#004B32]/10 text-[#004B32] flex items-center justify-center flex-shrink-0">
-              <Sparkles className="w-5 h-5" />
-            </div>
-            <div>
-              <span className="font-heading font-black text-sm text-[#003B29] block">
-                Custom Milk Bar
-              </span>
-              <span className="text-xs text-[#566E61]">
-                Oat, Almond, Coconut & Whole dairy
-              </span>
-            </div>
-          </div>
-        </motion.div>
 
         {/* ==============================================================
             SECTION FOOTER: Call to Action Buttons

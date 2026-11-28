@@ -1,6 +1,5 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight } from 'lucide-react';
 import { useCafe } from '../context/CafeContext';
 
 export default function GalleryShowcaseSection() {
@@ -218,26 +217,6 @@ export default function GalleryShowcaseSection() {
             </div>
           ))}
         </div>
-
-        {/* Section Footer: Call to Action Row */}
-        <motion.div
-          initial={{ opacity: 0, y: 15 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.3 }}
-          className="flex flex-col sm:flex-row items-center gap-4 sm:gap-6"
-        >
-          <span className="text-white/80 text-sm font-semibold tracking-wide">
-            One sip. Endless inspiration.
-          </span>
-          <button
-            onClick={() => setIsMenuModalOpen(true)}
-            className="inline-flex items-center gap-3 bg-[#D4A373] hover:bg-[#C28E5C] text-[#002418] text-xs sm:text-[13px] font-extrabold px-6 py-3 rounded-full shadow-lg hover:shadow-xl transition-all duration-200 cursor-pointer active:scale-95 group"
-          >
-            <span>Explore Full Menu</span>
-            <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" strokeWidth={2.5} />
-          </button>
-        </motion.div>
       </div>
     </section>
   );

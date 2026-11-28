@@ -1,10 +1,8 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Compass, Thermometer, ShieldCheck, Droplet, ArrowRight, Play } from 'lucide-react';
-import { useCafe } from '../context/CafeContext';
+import { Compass, Thermometer, ShieldCheck, Droplet } from 'lucide-react';
 
 export default function OurCoffeeSection() {
-  const { setIsMenuModalOpen, setIsVideoOpen } = useCafe();
 
   const specs = [
     {
@@ -89,27 +87,6 @@ export default function OurCoffeeSection() {
                   </div>
                 );
               })}
-            </div>
-
-            {/* CTAs: Explore Menu & Watch Brewing Video */}
-            <div className="flex flex-wrap items-center gap-3 sm:gap-4">
-              <button
-                onClick={() => setIsMenuModalOpen(true)}
-                className="group inline-flex items-center gap-3 bg-[#F5E5C9] hover:bg-[#FFF5E6] text-[#002F20] text-xs sm:text-sm font-extrabold px-6 py-3 rounded-full shadow-lg transition-all duration-300 cursor-pointer"
-              >
-                <span>EXPLORE FULL MENU</span>
-                <span className="w-6 h-6 rounded-full bg-[#002F20] text-[#F5E5C9] flex items-center justify-center transition-transform group-hover:translate-x-1">
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </span>
-              </button>
-
-              <button
-                onClick={() => setIsVideoOpen(true)}
-                className="inline-flex items-center gap-2 text-white/90 hover:text-white bg-white/10 hover:bg-white/15 text-xs sm:text-sm font-bold px-4 py-3 rounded-full transition-all duration-200 cursor-pointer border border-white/15"
-              >
-                <Play className="w-3.5 h-3.5 fill-white" />
-                <span>Watch Roasting</span>
-              </button>
             </div>
           </motion.div>
 
