@@ -19,7 +19,7 @@ export const BRAND_INFO = {
     facebook: "https://facebook.com",
     twitter: "https://twitter.com",
   },
-  address: "124 Roaster Street, Arts District, Bengaluru, Karnataka 560001",
+  address: "Swagathamadu, Kottakkal, Malappuram, Kerala 676503",
   hours: {
     weekdays: "7:00 AM – 10:00 PM",
     weekends: "7:30 AM – 11:00 PM",

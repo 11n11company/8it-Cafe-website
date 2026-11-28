@@ -296,6 +296,12 @@ export default function AboutStorySection() {
           </span>
         </div>
 
+        {/* Store Address */}
+        <div className="flex items-center gap-1.5 text-[11px] sm:text-xs text-[#003B29] font-medium text-center">
+          <MapPin className="w-3.5 h-3.5 text-[#004B32] flex-shrink-0" />
+          <span>{BRAND_INFO.address}</span>
+        </div>
+
         <span className="text-[11px] font-bold italic text-[#004B32] hidden md:inline">
           "{BRAND_INFO.tagline}"
         </span>
