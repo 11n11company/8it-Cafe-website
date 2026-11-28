@@ -1,7 +1,6 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Play, ArrowRight } from 'lucide-react';
-import { InstagramIcon, FacebookIcon, TwitterIcon } from './SocialIcons';
 import { useCafe } from '../context/CafeContext';
 import { BRAND_INFO, HERO_SLIDES } from '../data/coffeeData';
 
@@ -104,36 +103,6 @@ export default function Hero() {
             <span className="absolute inset-[-4px] rounded-full border border-dashed border-white/30 animate-[spin_14s_linear_infinite]" />
             <Play className="w-4 h-4 ml-0.5 fill-white text-white" />
           </button>
-
-          <div className="absolute right-[4%] bottom-[5%] flex items-center gap-4 text-white/90 z-20">
-            <a
-              href={BRAND_INFO.socials.instagram}
-              target="_blank"
-              rel="noreferrer"
-              className="hover:text-white hover:-translate-y-0.5 transition-all duration-200"
-              aria-label="Instagram"
-            >
-              <InstagramIcon className="w-4 h-4" />
-            </a>
-            <a
-              href={BRAND_INFO.socials.facebook}
-              target="_blank"
-              rel="noreferrer"
-              className="hover:text-white hover:-translate-y-0.5 transition-all duration-200"
-              aria-label="Facebook"
-            >
-              <FacebookIcon className="w-4 h-4" />
-            </a>
-            <a
-              href={BRAND_INFO.socials.twitter}
-              target="_blank"
-              rel="noreferrer"
-              className="hover:text-white hover:-translate-y-0.5 transition-all duration-200"
-              aria-label="Twitter"
-            >
-              <TwitterIcon className="w-4 h-4" />
-            </a>
-          </div>
         </div>
       </div>
 
@@ -194,8 +163,8 @@ export default function Hero() {
           />
         </motion.div>
 
-        {/* Bottom Bar: Play Video Button + Social Icons */}
-        <div className="relative z-10 w-full flex items-center justify-between px-2 pt-1">
+        {/* Bottom Bar: Play Video Button */}
+        <div className="relative z-10 w-full flex items-center justify-center px-2 pt-1">
           <button
             onClick={() => setIsVideoOpen(true)}
             className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#003B29] text-white text-[11.5px] font-extrabold shadow-md cursor-pointer hover:bg-[#004B32] transition-colors active:scale-95"
@@ -203,36 +172,6 @@ export default function Hero() {
             <Play className="w-3.5 h-3.5 fill-white text-white" />
             <span>Watch Extraction</span>
           </button>
-
-          <div className="flex items-center gap-3.5 text-[#003B29]">
-            <a
-              href={BRAND_INFO.socials.instagram}
-              target="_blank"
-              rel="noreferrer"
-              aria-label="Instagram"
-              className="hover:text-[#004B32] transition-colors p-1"
-            >
-              <InstagramIcon className="w-4 h-4" />
-            </a>
-            <a
-              href={BRAND_INFO.socials.facebook}
-              target="_blank"
-              rel="noreferrer"
-              aria-label="Facebook"
-              className="hover:text-[#004B32] transition-colors p-1"
-            >
-              <FacebookIcon className="w-4 h-4" />
-            </a>
-            <a
-              href={BRAND_INFO.socials.twitter}
-              target="_blank"
-              rel="noreferrer"
-              aria-label="Twitter"
-              className="hover:text-[#004B32] transition-colors p-1"
-            >
-              <TwitterIcon className="w-4 h-4" />
-            </a>
-          </div>
         </div>
       </div>
     </section>

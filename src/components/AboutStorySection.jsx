@@ -1,9 +1,8 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { MapPin, Phone, Mail, Send, CheckCircle2, ArrowUp } from 'lucide-react';
+import { MapPin, Phone, Mail, Send, CheckCircle2 } from 'lucide-react';
 import { BRAND_INFO } from '../data/coffeeData';
 import { useCafe } from '../context/CafeContext';
-import { InstagramIcon, FacebookIcon, TwitterIcon } from './SocialIcons';
 
 export default function AboutStorySection() {
   const { showToast } = useCafe();
@@ -58,10 +57,6 @@ export default function AboutStorySection() {
     });
     setErrors({});
     setIsSubmitted(false);
-  };
-
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
@@ -304,29 +299,6 @@ export default function AboutStorySection() {
         <span className="text-[11px] font-bold italic text-[#004B32] hidden md:inline">
           "{BRAND_INFO.tagline}"
         </span>
-
-        <div className="flex items-center gap-4">
-          <div className="flex items-center gap-3 text-[#003B29]">
-            <a href={BRAND_INFO.socials.instagram} target="_blank" rel="noreferrer" aria-label="Instagram" className="hover:text-[#004B32]">
-              <InstagramIcon className="w-3.5 h-3.5" />
-            </a>
-            <a href={BRAND_INFO.socials.facebook} target="_blank" rel="noreferrer" aria-label="Facebook" className="hover:text-[#004B32]">
-              <FacebookIcon className="w-3.5 h-3.5" />
-            </a>
-            <a href={BRAND_INFO.socials.twitter} target="_blank" rel="noreferrer" aria-label="Twitter" className="hover:text-[#004B32]">
-              <TwitterIcon className="w-3.5 h-3.5" />
-            </a>
-          </div>
-
-          <button
-            onClick={scrollToTop}
-            className="p-1.5 rounded-full bg-[#FFF5E6] hover:bg-[#F2E7D8] text-[#003B29] border border-[#003B29]/15 transition-colors cursor-pointer"
-            aria-label="Back to top"
-            title="Back to top"
-          >
-            <ArrowUp className="w-3.5 h-3.5" />
-          </button>
-        </div>
       </footer>
     </section>
   );
