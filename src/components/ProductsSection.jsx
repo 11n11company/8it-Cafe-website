@@ -166,7 +166,7 @@ export default function ProductsSection() {
             onClick={() => setIsMenuModalOpen(true)}
             className="inline-flex items-center gap-3 bg-[#003B29] hover:bg-[#00271B] text-white text-[13px] font-extrabold px-8 py-3.5 rounded-full shadow-lg hover:shadow-xl transition-all duration-200 cursor-pointer active:scale-95 group"
           >
-            <span>Explore Full Menu (24 Items)</span>
+            <span>Explore Full Menu</span>
             <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" strokeWidth={2.5} />
           </button>
 
