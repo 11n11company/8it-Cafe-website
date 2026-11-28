@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, Leaf, Check } from 'lucide-react';
+import { ArrowRight, Check } from 'lucide-react';
 import { useCafe } from '../context/CafeContext';
 import { FAN_FAVORITES } from '../data/coffeeData';
 
@@ -91,19 +91,6 @@ export default function ProductsSection() {
             SECTION HEADING (Chick Buck Style Centered & Bold)
             ============================================================== */}
         <div className="text-center mb-10 sm:mb-12 max-w-2xl mx-auto">
-          {/* Pill Label */}
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#003B29]/25 bg-white/70 backdrop-blur-sm text-[#003B29] mb-4 shadow-sm"
-          >
-            <Leaf className="w-3.5 h-3.5 fill-[#003B29] text-[#003B29]" />
-            <span className="text-[11px] font-black uppercase tracking-wider">
-              Customer Favorites
-            </span>
-          </motion.div>
-
           {/* Heading */}
           <motion.h2
             initial={{ opacity: 0, y: 15 }}
