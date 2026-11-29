@@ -71,7 +71,7 @@ export default function AboutStorySection() {
       {/* Main Content Area */}
       <div className="max-w-6xl mx-auto w-full flex-1 flex flex-col justify-center my-auto py-4">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-          
+
           {/* Left Column: Official Company Logo, Brand Identity & Contact Details */}
           <motion.div
             initial={{ opacity: 0, y: 15 }}
@@ -184,9 +184,8 @@ export default function AboutStorySection() {
                           value={formData.name}
                           onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                           placeholder="Your Name"
-                          className={`w-full bg-white px-3.5 py-2.5 rounded-xl border text-sm text-[#003B29] outline-none transition-all placeholder:text-[#566E61]/50 ${
-                            errors.name ? 'border-red-500 ring-1 ring-red-500' : 'border-[#003B29]/20 focus:border-[#004B32] focus:ring-1 focus:ring-[#004B32]'
-                          }`}
+                          className={`w-full bg-white px-3.5 py-2.5 rounded-xl border text-sm text-[#003B29] outline-none transition-all placeholder:text-[#566E61]/50 ${errors.name ? 'border-red-500 ring-1 ring-red-500' : 'border-[#003B29]/20 focus:border-[#004B32] focus:ring-1 focus:ring-[#004B32]'
+                            }`}
                         />
                         {errors.name && <p className="text-red-500 text-xs mt-1">{errors.name}</p>}
                       </div>
@@ -200,9 +199,8 @@ export default function AboutStorySection() {
                           value={formData.email}
                           onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                           placeholder="your.email@example.com"
-                          className={`w-full bg-white px-3.5 py-2.5 rounded-xl border text-sm text-[#003B29] outline-none transition-all placeholder:text-[#566E61]/50 ${
-                            errors.email ? 'border-red-500 ring-1 ring-red-500' : 'border-[#003B29]/20 focus:border-[#004B32] focus:ring-1 focus:ring-[#004B32]'
-                          }`}
+                          className={`w-full bg-white px-3.5 py-2.5 rounded-xl border text-sm text-[#003B29] outline-none transition-all placeholder:text-[#566E61]/50 ${errors.email ? 'border-red-500 ring-1 ring-red-500' : 'border-[#003B29]/20 focus:border-[#004B32] focus:ring-1 focus:ring-[#004B32]'
+                            }`}
                         />
                         {errors.email && <p className="text-red-500 text-xs mt-1">{errors.email}</p>}
                       </div>
@@ -219,9 +217,8 @@ export default function AboutStorySection() {
                           value={formData.phone}
                           onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                           placeholder="+91 98765 43210"
-                          className={`w-full bg-white px-3.5 py-2.5 rounded-xl border text-sm text-[#003B29] outline-none transition-all placeholder:text-[#566E61]/50 ${
-                            errors.phone ? 'border-red-500 ring-1 ring-red-500' : 'border-[#003B29]/20 focus:border-[#004B32] focus:ring-1 focus:ring-[#004B32]'
-                          }`}
+                          className={`w-full bg-white px-3.5 py-2.5 rounded-xl border text-sm text-[#003B29] outline-none transition-all placeholder:text-[#566E61]/50 ${errors.phone ? 'border-red-500 ring-1 ring-red-500' : 'border-[#003B29]/20 focus:border-[#004B32] focus:ring-1 focus:ring-[#004B32]'
+                            }`}
                         />
                         {errors.phone && <p className="text-red-500 text-xs mt-1">{errors.phone}</p>}
                       </div>
@@ -235,9 +232,8 @@ export default function AboutStorySection() {
                           value={formData.city}
                           onChange={(e) => setFormData({ ...formData, city: e.target.value })}
                           placeholder="e.g. Mumbai, Bengaluru, Delhi"
-                          className={`w-full bg-white px-3.5 py-2.5 rounded-xl border text-sm text-[#003B29] outline-none transition-all placeholder:text-[#566E61]/50 ${
-                            errors.city ? 'border-red-500 ring-1 ring-red-500' : 'border-[#003B29]/20 focus:border-[#004B32] focus:ring-1 focus:ring-[#004B32]'
-                          }`}
+                          className={`w-full bg-white px-3.5 py-2.5 rounded-xl border text-sm text-[#003B29] outline-none transition-all placeholder:text-[#566E61]/50 ${errors.city ? 'border-red-500 ring-1 ring-red-500' : 'border-[#003B29]/20 focus:border-[#004B32] focus:ring-1 focus:ring-[#004B32]'
+                            }`}
                         />
                         {errors.city && <p className="text-red-500 text-xs mt-1">{errors.city}</p>}
                       </div>
