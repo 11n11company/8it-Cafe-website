@@ -1,142 +1,131 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Compass, Thermometer, ShieldCheck, Droplet } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 
 export default function OurCoffeeSection() {
-
-  const specs = [
-    {
-      icon: Compass,
-      title: "1,400m – 2,200m",
-      label: "Volcanic High Terroir",
-      desc: "Shade-grown in Chikmagalur & Yirgacheffe misty canopies."
-    },
-    {
-      icon: Thermometer,
-      title: "204°C Drum Roast",
-      label: "5kg Micro Batches",
-      desc: "Caramelizing natural fruit sugars without scorching delicate florals."
-    },
-    {
-      icon: Droplet,
-      title: "140 ppm Water",
-      label: "Custom Minerals",
-      desc: "Balanced magnesium ions extracting pure chocolate notes."
-    },
-    {
-      icon: ShieldCheck,
-      title: "SCA 85+ Grade",
-      label: "Specialty Standard",
-      desc: "Top 3% of Arabica harvest, hand-sorted and defect-free."
+  const handleVisitClick = () => {
+    const target = document.getElementById('franchise');
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth' });
     }
-  ];
+  };
 
   return (
     <section
       id="coffee"
-      className="snap-section relative w-full min-h-screen lg:h-screen lg:max-h-screen bg-[#002F20] text-white flex flex-col justify-center px-4 sm:px-8 lg:px-12 xl:px-16 py-12 lg:py-5 overflow-hidden"
+      className="snap-section relative w-full min-h-screen lg:h-screen lg:max-h-screen bg-[#002418] text-white flex flex-col justify-center px-4 sm:px-8 lg:px-12 xl:px-16 py-16 lg:py-10 overflow-hidden isolate"
+      style={{
+        backgroundImage: `
+          radial-gradient(circle at 18% 20%, rgba(198, 146, 85, 0.18), transparent 30%),
+          radial-gradient(circle at 82% 80%, rgba(0, 75, 50, 0.35), transparent 35%),
+          linear-gradient(155deg, #001A11 0%, #002C1E 45%, #003B29 100%)
+        `,
+      }}
     >
-      {/* Subtle Background Radial Highlights */}
-      <div className="hidden lg:block absolute top-1/4 right-0 w-[500px] h-[500px] bg-[#004B32]/30 rounded-full blur-3xl pointer-events-none" />
-      <div className="hidden lg:block absolute bottom-0 left-1/4 w-[400px] h-[400px] bg-[#004B32]/20 rounded-full blur-3xl pointer-events-none" />
-
-      <div className="max-w-7xl mx-auto w-full relative z-10 flex flex-col justify-center h-full">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 xl:gap-14 items-center">
-          
-          {/* Left Column: Our Coffee Story & Brewing Information */}
+      {/* Decorative Grid Overlay */}
+      <div
+        className="absolute inset-0 pointer-events-none opacity-15 z-0"
+        style={{
+          backgroundImage: `
+            linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px)
+          `,
+          backgroundSize: '54px 54px',
+          maskImage: 'linear-gradient(to bottom, transparent, #000 20%, #000 80%, transparent)',
+        }}
+      />
+      <div className="max-w-7xl mx-auto w-full relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 xl:gap-16 items-center">
+          {/* Left Column: Editorial Heading, Description & CTA */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "200px" }}
-            transition={{ duration: 0.5 }}
-            className="lg:col-span-7 flex flex-col justify-center"
+            viewport={{ once: true, margin: '150px' }}
+            transition={{ duration: 0.55 }}
+            className="lg:col-span-5 flex flex-col justify-center"
           >
-            <span className="text-[11px] sm:text-xs font-extrabold uppercase tracking-[0.2em] text-[#F5E5C9] bg-white/10 px-3.5 py-1 rounded-full w-max mb-3">
-              THE 8IT COFFEE STANDARD
-            </span>
-
-            <h2 className="font-heading font-black text-2xl sm:text-3xl lg:text-4xl xl:text-[44px] text-white tracking-tight leading-tight mb-3">
-              Crafted for Those Who Care About What's in the Cup
+            {/* Bold Uppercase Display Heading (Outfit font-heading pattern) */}
+            <h2 className="font-heading font-black text-3xl sm:text-4xl lg:text-[44px] xl:text-[50px] text-[#FBF6EC] tracking-tight leading-[0.98] uppercase mb-5">
+              <span className="block">We Value Your</span>
+              <span className="block">Comfort, Chits &amp; Chats</span>
+              <span className="block">
+                and{' '}
+                <span className="text-[#E2B368]">Experience.</span>
+              </span>
             </h2>
 
-            <p className="text-white/80 text-xs sm:text-sm lg:text-[14.5px] leading-relaxed mb-5 max-w-2xl">
-              Our coffee begins at high-altitude volcanic estates where cool mountain breezes slow berry maturation. Sourced through direct-trade relationships, we roast in small 5kg micro-batches right here in our roastery to protect delicate floral aromatics, juicy wild berries, and rich dark cacao.
+            {/* Supporting Paragraph */}
+            <p className="text-[#FBF6EC]/75 text-sm sm:text-[15px] leading-relaxed mb-8 max-w-md">
+              A welcoming space to unwind, catch up with friends, enjoy great food
+              and experience the warmth of 8it Cafe.
             </p>
 
-            {/* Coffee Beans & Brewing Specs (4 grid cards) */}
-            <div className="grid grid-cols-2 gap-3 sm:gap-3.5 mb-6">
-              {specs.map((item) => {
-                const Icon = item.icon;
-                return (
-                  <div
-                    key={item.title}
-                    className="p-3 sm:p-3.5 bg-[#003B29]/70 border border-white/10 rounded-2xl backdrop-blur-sm hover:border-[#F5E5C9]/30 transition-all duration-300"
-                  >
-                    <div className="flex items-center gap-2 mb-1">
-                      <Icon className="w-4 h-4 text-[#F5E5C9]" />
-                      <span className="font-heading font-extrabold text-sm sm:text-base text-white">
-                        {item.title}
-                      </span>
-                    </div>
-                    <span className="text-[10.5px] font-bold text-[#F5E5C9] block">
-                      {item.label}
-                    </span>
-                    <p className="text-[11px] text-white/65 mt-0.5 leading-snug hidden sm:block">
-                      {item.desc}
-                    </p>
-                  </div>
-                );
-              })}
+            {/* Visit Our Cafe Pill CTA */}
+            <div>
+              <button
+                type="button"
+                onClick={handleVisitClick}
+                className="inline-flex items-center gap-3 bg-[#FAF3E6] hover:bg-white text-[#002B1D] text-xs sm:text-[13px] font-bold px-7 py-3.5 rounded-full shadow-lg hover:shadow-xl transition-all duration-200 cursor-pointer active:scale-95 group"
+              >
+                <span>Visit Our Cafe</span>
+                <ArrowRight
+                  className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1"
+                  strokeWidth={2}
+                />
+              </button>
             </div>
           </motion.div>
 
-          {/* Right Column: Coffee & Craft Photography Showcase */}
+          {/* Right Column: 4-Photo Overlapping Cafe Collage */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "200px" }}
-            transition={{ duration: 0.5, delay: 0.15 }}
-            className="lg:col-span-5 relative flex items-center justify-center"
+            viewport={{ once: true, margin: '150px' }}
+            transition={{ duration: 0.55, delay: 0.15 }}
+            className="lg:col-span-7 relative flex items-center justify-center"
           >
-            {/* Primary Coffee Craft Image */}
-            <div className="relative w-full aspect-[4/3] lg:aspect-[4/3] xl:aspect-[1/1] max-h-[380px] lg:max-h-[420px] rounded-3xl overflow-hidden shadow-2xl border border-white/15 bg-[#003B29]">
-              <img
-                src="/story/pour-over.jpg"
-                alt="Barista hands pouring hot water over fresh artisanal coffee ground bed"
-                className="w-full h-full object-cover"
-                loading="lazy"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#002F20]/60 via-transparent to-transparent" />
-              
-              <div className="absolute bottom-4 left-4 right-4 p-3 bg-[#002F20]/85 backdrop-blur-md rounded-2xl border border-white/15 flex items-center justify-between">
-                <div>
-                  <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#F5E5C9] block">
-                    MANUAL EXTRACTION BAR
-                  </span>
-                  <span className="text-xs font-bold text-white block">
-                    V60, Chemex & Nitro On Tap
-                  </span>
-                </div>
-                <span className="text-[11px] font-extrabold text-[#F5E5C9] bg-white/10 px-2 py-1 rounded-lg">
-                  85+ SCA
-                </span>
+            <div className="relative w-full max-w-[680px] aspect-[4/3] sm:aspect-[16/11]">
+              {/* 1. Main Wide Exterior Photo */}
+              <div className="absolute top-[7%] left-[3%] w-[72%] h-[68%] rounded-2xl sm:rounded-[22px] overflow-hidden border-2 border-[#FAF3E6]/90 shadow-[0_24px_55px_rgba(0,0,0,0.5)] bg-[#002418] z-10">
+                <img
+                  src="/cafe/cafe-exterior-wide.jpg"
+                  alt="Warmly lit 8it Cafe exterior with greenery and outdoor seating"
+                  className="w-full h-full object-cover"
+                  loading="lazy"
+                />
               </div>
-            </div>
 
-            {/* Overlapping Floating Roasting Card */}
-            <div className="hidden xl:flex absolute -bottom-5 -left-8 w-48 p-2 bg-[#003B29] border border-white/20 rounded-2xl shadow-2xl items-center gap-2.5 z-20">
-              <img
-                src="/story/roasting.jpg"
-                alt="Fresh coffee beans cooling"
-                className="w-12 h-12 rounded-xl object-cover"
-              />
-              <div>
-                <span className="text-[9px] font-bold text-[#F5E5C9] uppercase tracking-wider block">In-House</span>
-                <span className="text-[11px] font-extrabold text-white leading-tight block">Small 5kg Batches</span>
+              {/* 2. Top-Right Cozy Interior Lounge Photo */}
+              <div className="absolute top-0 right-[2%] w-[38%] h-[42%] rounded-2xl sm:rounded-[20px] overflow-hidden border-2 border-[#FAF3E6]/90 shadow-[0_20px_45px_rgba(0,0,0,0.55)] bg-[#002418] z-20">
+                <img
+                  src="/cafe/cafe-interior-lounge.jpg"
+                  alt="Cozy wooden interior with woven rattan pendant lights"
+                  className="w-full h-full object-cover"
+                  loading="lazy"
+                />
+              </div>
+
+              {/* 3. Bottom-Left Glass Entrance & Seating Photo */}
+              <div className="absolute bottom-[4%] left-0 w-[38%] h-[34%] rounded-2xl sm:rounded-[20px] overflow-hidden border-2 border-[#FAF3E6]/90 shadow-[0_20px_45px_rgba(0,0,0,0.55)] bg-[#002418] z-20">
+                <img
+                  src="/cafe/cafe-entrance-seating.jpg"
+                  alt="8it Cafe glass entrance and outdoor seating at dusk"
+                  className="w-full h-full object-cover"
+                  loading="lazy"
+                />
+              </div>
+
+              {/* 4. Bottom-Right Outdoor Candlelit Table Photo */}
+              <div className="absolute bottom-[6%] right-[3%] w-[46%] h-[40%] rounded-2xl sm:rounded-[20px] overflow-hidden border-2 border-[#FAF3E6]/90 shadow-[0_24px_55px_rgba(0,0,0,0.6)] bg-[#002418] z-30">
+                <img
+                  src="/cafe/cafe-outdoor-table.jpg"
+                  alt="Candlelit outdoor bistro table surrounded by tropical greenery"
+                  className="w-full h-full object-cover"
+                  loading="lazy"
+                />
               </div>
             </div>
           </motion.div>
-
         </div>
       </div>
     </section>
