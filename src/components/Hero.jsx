@@ -7,68 +7,6 @@ import { BRAND_INFO, HERO_SLIDES } from '../data/coffeeData';
 // High-resolution assets
 import heroBgPlate from '../assets/hero_master_hd.jpg';
 
-function MeltedExploreButton({ onClick, compact = false }) {
-  return (
-    <div className="relative inline-flex flex-col items-center group">
-      <button
-        onClick={onClick}
-        className={`relative z-10 inline-flex items-center bg-[#003B29] hover:bg-[#00271B] text-white rounded-full border-t border-white/15 shadow-[0_8px_20px_rgba(0,39,27,0.35)] transition-all duration-300 cursor-pointer active:scale-95 ${
-          compact ? 'h-[42px] pl-5 pr-1.5 py-1' : 'h-[44px] pl-6 pr-1.5 py-1'
-        }`}
-        aria-label="Explore our coffee menu"
-      >
-        <span
-          className={`font-extrabold tracking-[0.12em] uppercase ${
-            compact ? 'text-[11px] mr-3' : 'text-[12px] mr-4'
-          }`}
-        >
-          EXPLORE NOW
-        </span>
-        <span
-          className={`rounded-full bg-[#F5E5C9] text-[#003B29] flex items-center justify-center transition-transform duration-300 group-hover:translate-x-1 ${
-            compact ? 'w-7 h-7' : 'w-9 h-9'
-          }`}
-        >
-          <ArrowRight className="w-4 h-4 text-[#003B29]" strokeWidth={2.8} />
-        </span>
-      </button>
-
-      {/* Graphical Melted Drip Silhouette attached beneath the button */}
-      <svg
-        viewBox="0 0 180 34"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        className="w-[84%] -mt-[3px] pointer-events-none select-none overflow-visible drop-shadow-[0_6px_10px_rgba(0,39,27,0.28)] z-0"
-        aria-hidden="true"
-      >
-        <path
-          d="M8,0 C16,0 18,12 24,12 C30,12 31,2 40,2 C49,2 48,24 56,24 C64,24 63,4 74,4 C84,4 85,15 92,15 C99,15 100,2 112,2 C123,2 122,27 130,27 C138,27 137,5 148,5 C157,5 158,13 164,13 C170,13 171,0 174,0 Z"
-          fill="#003B29"
-          className="group-hover:fill-[#00271B] transition-colors duration-300"
-        />
-        {/* Animated falling drop 1 */}
-        <motion.circle
-          cx="56"
-          cy="25"
-          r="2.6"
-          fill="#003B29"
-          animate={{ y: [0, 8, 15], opacity: [0.95, 0.75, 0], scale: [1, 0.85, 0.5] }}
-          transition={{ duration: 2.4, repeat: Infinity, ease: 'easeIn', repeatDelay: 0.8 }}
-        />
-        {/* Animated falling drop 2 */}
-        <motion.circle
-          cx="130"
-          cy="28"
-          r="2.8"
-          fill="#003B29"
-          animate={{ y: [0, 9, 16], opacity: [0.95, 0.7, 0], scale: [1, 0.85, 0.5] }}
-          transition={{ duration: 2.8, repeat: Infinity, ease: 'easeIn', delay: 1.2, repeatDelay: 0.9 }}
-        />
-      </svg>
-    </div>
-  );
-}
-
 export default function Hero() {
   const { activeSlide, setIsVideoOpen } = useCafe();
   const currentSlide = HERO_SLIDES[activeSlide] || HERO_SLIDES[0];
@@ -140,7 +78,18 @@ export default function Hero() {
           </AnimatePresence>
 
           <div>
-            <MeltedExploreButton onClick={scrollToProducts} />
+            <button
+              onClick={scrollToProducts}
+              className="group inline-flex items-center bg-[#003B29] text-white rounded-full h-[44px] pl-6 pr-1.5 py-1 shadow-lg hover:bg-[#00271B] transition-all duration-300 cursor-pointer"
+              aria-label="Explore our coffee menu"
+            >
+              <span className="text-[12px] font-extrabold tracking-[0.12em] uppercase mr-4">
+                EXPLORE NOW
+              </span>
+              <span className="w-9 h-9 rounded-full bg-[#F5E5C9] text-[#003B29] flex items-center justify-center transition-transform duration-300 group-hover:translate-x-1">
+                <ArrowRight className="w-4 h-4 text-[#003B29]" strokeWidth={2.8} />
+              </span>
+            </button>
           </div>
         </div>
 
@@ -226,8 +175,18 @@ export default function Hero() {
           </p>
 
           {/* Primary Explore CTA */}
-          <div className="flex items-center justify-center mt-1 z-20">
-            <MeltedExploreButton onClick={scrollToProducts} compact />
+          <div className="flex items-center justify-center mt-4 z-20">
+            <button
+              onClick={scrollToProducts}
+              className="inline-flex items-center bg-[#003B29] hover:bg-[#00271B] text-white rounded-full h-[42px] pl-5 pr-1.5 py-1 shadow-lg hover:shadow-xl transition-all cursor-pointer group active:scale-95"
+            >
+              <span className="text-[11px] font-extrabold tracking-[0.12em] uppercase mr-3">
+                EXPLORE NOW
+              </span>
+              <span className="w-7 h-7 rounded-full bg-[#F5E5C9] text-[#003B29] flex items-center justify-center transition-transform group-hover:translate-x-1">
+                <ArrowRight className="w-4 h-4 text-[#003B29]" strokeWidth={2.8} />
+              </span>
+            </button>
           </div>
         </div>
 
