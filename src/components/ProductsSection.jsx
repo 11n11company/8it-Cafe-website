@@ -2,177 +2,189 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { useCafe } from '../context/CafeContext';
-import { FAN_FAVORITES } from '../data/coffeeData';
+
+const CATEGORIES = [
+  {
+    id: 'rolls',
+    title: 'Rolls',
+    lines: ['Rolls'],
+    img: '/categories/rolls.jpg',
+    alt: 'Freshly grilled chicken tortilla rolls',
+    gridClass:
+      'lg:col-start-1 lg:row-start-1 h-[135px] sm:h-[180px] md:h-[200px] lg:h-[195px] xl:h-[215px]',
+    labelPos: 'inset-y-0 left-4 sm:left-6 flex items-center',
+  },
+  {
+    id: 'club-sandwich',
+    title: 'Club Sandwich',
+    lines: ['Club', 'Sandwich'],
+    img: '/categories/club-sandwich.jpg',
+    alt: 'Triple-decker toasted club sandwich',
+    gridClass:
+      'lg:col-start-2 lg:row-start-1 lg:row-span-2 h-[135px] sm:h-[180px] md:h-[200px] lg:h-full',
+    labelPos:
+      'inset-y-0 lg:inset-y-auto lg:top-10 left-4 sm:left-6 flex items-center lg:items-start',
+  },
+  {
+    id: 'loaded-fries',
+    title: 'Loaded Fries',
+    lines: ['Loaded', 'Fries'],
+    img: '/categories/loaded-fries.jpg',
+    alt: 'Crispy loaded fries with melted cheese and toppings',
+    gridClass:
+      'lg:col-start-3 lg:row-start-1 h-[135px] sm:h-[180px] md:h-[200px] lg:h-[195px] xl:h-[215px]',
+    labelPos: 'inset-y-0 left-4 sm:left-6 flex items-center',
+  },
+  {
+    id: 'hot-beverages',
+    title: 'Hot Beverages',
+    lines: ['Hot', 'Beverages'],
+    img: '/categories/hot-beverages.jpg',
+    alt: 'Hot specialty latte in a forest-green cup',
+    gridClass:
+      'lg:col-start-1 lg:row-start-2 h-[135px] sm:h-[180px] md:h-[200px] lg:h-[195px] xl:h-[215px]',
+    labelPos: 'inset-y-0 left-4 sm:left-6 flex items-center',
+  },
+  {
+    id: 'cold-beverages',
+    title: 'Cold Beverages',
+    lines: ['Cold', 'Beverages'],
+    img: '/categories/cold-beverages.jpg',
+    alt: 'Iced caramel latte in a clear glass',
+    gridClass:
+      'lg:col-start-3 lg:row-start-2 h-[135px] sm:h-[180px] md:h-[200px] lg:h-[195px] xl:h-[215px]',
+    labelPos: 'inset-y-0 left-4 sm:left-6 flex items-center',
+  },
+  {
+    id: 'cakes',
+    title: 'Cakes',
+    lines: ['Cakes'],
+    img: '/categories/cakes.jpg',
+    alt: 'Rich layered chocolate fudge cake slice',
+    gridClass:
+      'lg:col-start-1 lg:row-start-3 h-[135px] sm:h-[180px] md:h-[200px] lg:h-[195px] xl:h-[215px]',
+    labelPos: 'inset-y-0 left-4 sm:left-6 flex items-center',
+  },
+  {
+    id: 'brownies',
+    title: 'Brownies',
+    lines: ['Brownies'],
+    img: '/categories/brownies.jpg',
+    alt: 'Fudgy chocolate brownies drizzled with ganache',
+    gridClass:
+      'lg:col-start-2 lg:row-start-3 h-[135px] sm:h-[180px] md:h-[200px] lg:h-[195px] xl:h-[215px]',
+    labelPos: 'inset-y-0 left-4 sm:left-6 flex items-center',
+  },
+  {
+    id: 'tiramisu',
+    title: 'Tiramisu',
+    lines: ['Tiramisu'],
+    img: '/categories/tiramisu.jpg',
+    alt: 'Classic layered Italian tiramisu in a glass',
+    gridClass:
+      'lg:col-start-3 lg:row-start-3 h-[135px] sm:h-[180px] md:h-[200px] lg:h-[195px] xl:h-[215px]',
+    labelPos: 'inset-y-0 left-4 sm:left-6 flex items-center',
+  },
+];
 
 export default function ProductsSection() {
-  const { addToCart, setIsMenuModalOpen } = useCafe();
+  const { setIsMenuModalOpen, showToast } = useCafe();
 
-  const productsList = [
-    {
-      id: 'iced-spanish-latte',
-      category: 'Signature Espresso',
-      filterType: 'espresso',
-      name: 'Iced Spanish Latte',
-      badge: 'Bestseller',
-      badgeColor: 'bg-[#C69255] text-[#002418]',
-      cardImg: '/products/card_spanish.png',
-      alt: 'Iced Spanish Latte — Bestseller ₹260',
-      price: 260,
-      description: 'Double-shot specialty espresso layered over sweet condensed milk and chilled whole milk.',
-      notes: 'Caramel Crema · Silky · Double Shot',
-      glow: 'hover:shadow-[0_20px_45px_-10px_rgba(110,75,51,0.35)]',
-    },
-    {
-      id: 'iced-matcha-latte',
-      category: 'Ceremonial Bar',
-      filterType: 'matcha',
-      name: 'Iced Matcha Latte',
-      badge: 'Antioxidant Rich',
-      badgeColor: 'bg-[#2D6A4F] text-white',
-      cardImg: '/products/card_matcha.png',
-      alt: 'Iced Matcha Latte — Antioxidant Rich ₹290',
-      price: 290,
-      description: 'Stone-ground ceremonial Uji matcha layered over velvety cold-frothed creamy milk.',
-      notes: 'Uji Matcha · Energizing · Creamy',
-      glow: 'hover:shadow-[0_20px_45px_-10px_rgba(0,56,34,0.35)]',
-    },
-    {
-      id: 'iced-mango-latte',
-      category: 'Seasonal Reserve',
-      filterType: 'seasonal',
-      name: 'Iced Mango Latte',
-      badge: 'Seasonal Special',
-      badgeColor: 'bg-[#D97706] text-white',
-      cardImg: '/products/card_mango.png',
-      alt: 'Iced Mango Latte — Seasonal Special ₹270',
-      price: 270,
-      description: 'Real Alphonso mango compote layered with sweet crema and chilled slow-melted ice.',
-      notes: 'Alphonso Mango · Tropical · Sweet',
-      glow: 'hover:shadow-[0_20px_45px_-10px_rgba(217,119,6,0.35)]',
-    },
-    {
-      id: 'iced-berry-latte',
-      category: 'Chef’s Selection',
-      filterType: 'seasonal',
-      name: 'Iced Berry Latte',
-      badge: 'Chef’s Pick',
-      badgeColor: 'bg-[#BE123C] text-white',
-      cardImg: '/products/card_berry.png',
-      alt: 'Iced Berry Latte — Chef’s Pick ₹280',
-      price: 280,
-      description: 'Handcrafted wild berry reduction swirled into chilled creamy milk and espresso.',
-      notes: 'Wild Berries · Velvety · Fruity',
-      glow: 'hover:shadow-[0_20px_45px_-10px_rgba(190,18,60,0.35)]',
-    },
-  ];
-
-  const handleCardClick = (product) => {
-    const item = FAN_FAVORITES.find((p) => p.id === product.id) || product;
-    addToCart(item);
+  const handleCategoryClick = (category) => {
+    setIsMenuModalOpen(true);
+    if (showToast) {
+      showToast(`Exploring ${category.title}`);
+    }
   };
 
   return (
     <section
       id="products"
-      className="relative w-full py-20 lg:py-28 bg-[#FDF1E3] text-[#003B29] flex flex-col justify-center px-4 sm:px-8 lg:px-12 xl:px-16 overflow-hidden"
+      className="relative w-full py-16 sm:py-20 lg:py-24 px-4 sm:px-8 lg:px-12 overflow-hidden bg-[#FDF1E3] text-[#003B29]"
     >
       {/* Soft Ambient Background Radiance */}
       <div className="absolute top-1/6 left-1/2 -translate-x-1/2 w-[700px] h-[400px] rounded-full bg-[#E8DAC8]/50 blur-[120px] pointer-events-none" />
       <div className="absolute bottom-10 right-10 w-[350px] h-[350px] rounded-full bg-[#D4A373]/10 blur-[90px] pointer-events-none" />
 
-      <div className="max-w-[1240px] mx-auto w-full relative z-10 flex flex-col items-center">
-        
-        {/* ==============================================================
-            SECTION HEADING (Chick Buck Style Centered & Bold)
-            ============================================================== */}
-        <div className="text-center mb-10 sm:mb-12 max-w-2xl mx-auto">
-          {/* Heading */}
-          <motion.h2
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.08 }}
-            className="font-heading font-black text-3xl sm:text-5xl lg:text-[56px] text-[#003B29] leading-[0.96] tracking-tight uppercase mb-4"
-          >
-            The Fan Favorites,{' '}
-            <span className="block text-[#004B32]">Best Served Cold</span>
-          </motion.h2>
+      <div className="max-w-[1220px] mx-auto w-full relative z-10">
+        {/* Heading & Subtitle (Outfit Bold Uppercase Style) */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+          className="text-center mb-10 sm:mb-12 max-w-3xl mx-auto"
+        >
+          <h2 className="font-heading font-black text-3xl sm:text-5xl lg:text-[56px] text-[#003B29] leading-[0.96] tracking-tight uppercase mb-4">
+            Cravings for Every Mood,{' '}
+            <span className="block text-[#004B32]">The Best Served</span>
+          </h2>
 
-          {/* Subtitle */}
-          <motion.p
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.15 }}
-            className="text-[#566E61] text-xs sm:text-[14.5px] leading-relaxed max-w-lg mx-auto"
-          >
-            Chilled artisan brews and slow-melted cold lattes, handcrafted fresh daily with double-shot specialty Arabica espresso.
-          </motion.p>
-        </div>
+          <p className="text-[#566E61] text-xs sm:text-[14.5px] leading-relaxed max-w-lg mx-auto">
+            Discover a wide variety of freshly prepared meals, refreshing beverages and irresistible desserts.
+          </p>
+        </motion.div>
 
-        {/* ==============================================================
-            THE 4 HERO CARDS: Clean, Balanced 2x2 Showcase (NO banner images!)
-            ============================================================== */}
-        <div className="w-full max-w-[1060px] grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-7 mb-12">
-          {productsList.map((card, idx) => (
-            <motion.div
-              key={card.id}
-              initial={{ opacity: 0, y: 20 }}
+        {/* Asymmetrical Masonry Category Grid */}
+        <div className="grid grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-5">
+          {CATEGORIES.map((category, idx) => (
+            <motion.button
+              key={category.id}
+              type="button"
+              onClick={() => handleCategoryClick(category)}
+              initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.45, delay: idx * 0.08 }}
-              whileHover={{ y: -6, scale: 1.015 }}
-              whileTap={{ scale: 0.985 }}
-              onClick={() => handleCardClick(card)}
-              className={`relative rounded-[24px] sm:rounded-[28px] overflow-hidden shadow-lg border-2 border-white/95 cursor-pointer group bg-white transition-all duration-300 ${card.glow}`}
+              transition={{ duration: 0.45, delay: idx * 0.05 }}
+              className={`group relative w-full overflow-hidden rounded-[14px] sm:rounded-[18px] text-left cursor-pointer shadow-md hover:shadow-xl transition-shadow duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2F4B24] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAF5EB] ${category.gridClass}`}
             >
               <img
-                src={card.cardImg}
-                alt={card.alt}
-                className="w-full h-auto block select-none group-hover:scale-102 transition-transform duration-500 ease-out"
-                draggable="false"
+                src={category.img}
+                alt={category.alt}
+                className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                loading="lazy"
               />
 
-              {/* Subtle Ambient Sheen on Hover */}
-              <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
+              {/* Deep olive/forest-green gradient overlay for label contrast */}
+              <div
+                className="absolute inset-0 bg-gradient-to-r from-[#233516]/85 via-[#2C3F1C]/40 to-transparent pointer-events-none"
+                aria-hidden="true"
+              />
 
-              {/* Quick Click Hint Pill on Hover */}
-              <div className="absolute bottom-3 right-3 sm:bottom-4 sm:right-4 z-20 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#002418]/90 text-white text-[11px] font-bold shadow-lg backdrop-blur-sm">
-                  <span>Click to Order</span>
-                  <ArrowRight className="w-3 h-3 text-[#D4A373]" />
+              {/* White Outfit bold category label */}
+              <div className={`absolute z-10 pointer-events-none ${category.labelPos}`}>
+                <span className="font-heading text-white font-black text-lg sm:text-2xl lg:text-[26px] leading-[1.08] tracking-tight drop-shadow-[0_2px_8px_rgba(0,0,0,0.45)]">
+                  {category.lines.map((line, lineIdx) => (
+                    <span key={lineIdx} className="block">
+                      {line}
+                    </span>
+                  ))}
                 </span>
               </div>
-            </motion.div>
+            </motion.button>
           ))}
         </div>
 
-        {/* ==============================================================
-            SECTION FOOTER: Call to Action Buttons
-            ============================================================== */}
+        {/* Section CTA */}
         <motion.div
           initial={{ opacity: 0, y: 15 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.45, delay: 0.25 }}
-          className="flex flex-col sm:flex-row items-center gap-4"
+          className="mt-10 sm:mt-12 flex justify-center"
         >
           <button
+            type="button"
             onClick={() => setIsMenuModalOpen(true)}
             className="inline-flex items-center gap-3 bg-[#003B29] hover:bg-[#00271B] text-white text-[13px] font-extrabold px-8 py-3.5 rounded-full shadow-lg hover:shadow-xl transition-all duration-200 cursor-pointer active:scale-95 group"
           >
             <span>Explore Full Menu</span>
-            <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" strokeWidth={2.5} />
-          </button>
-
-          <button
-            onClick={() => setIsMenuModalOpen(true)}
-            className="inline-flex items-center gap-2 bg-white/80 hover:bg-white border border-[#003B29]/25 text-[#003B29] text-[13px] font-extrabold px-6 py-3.5 rounded-full shadow-sm hover:shadow-md transition-all duration-200 cursor-pointer active:scale-95"
-          >
-            <span>View All Cold Beverages</span>
+            <ArrowRight
+              className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1"
+              strokeWidth={2.5}
+            />
           </button>
         </motion.div>
-
       </div>
     </section>
   );
