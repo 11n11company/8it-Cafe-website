@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Play, ArrowRight, Star, Sparkles } from 'lucide-react';
+import { Play, ArrowRight } from 'lucide-react';
 import { useCafe } from '../context/CafeContext';
 import { BRAND_INFO, HERO_SLIDES } from '../data/coffeeData';
 
@@ -173,9 +173,8 @@ export default function Hero() {
             Rich aroma. Bold flavor. A better you.
           </p>
 
-          {/* Paired CTAs: Explore + Watch Video */}
-          <div className="flex items-center gap-2.5 z-20">
-            {/* Primary Explore Button */}
+          {/* Primary Explore CTA */}
+          <div className="flex items-center justify-center z-20">
             <button
               onClick={scrollToProducts}
               className="inline-flex items-center bg-[#003B29] hover:bg-[#00271B] text-white rounded-full h-[42px] pl-5 pr-1.5 py-1 shadow-lg hover:shadow-xl transition-all cursor-pointer group active:scale-95"
@@ -187,21 +186,10 @@ export default function Hero() {
                 <ArrowRight className="w-4 h-4 text-[#003B29]" strokeWidth={2.8} />
               </span>
             </button>
-
-            {/* Watch Brewing Button */}
-            <button
-              onClick={() => setIsVideoOpen(true)}
-              className="inline-flex items-center gap-2 bg-white/90 hover:bg-white text-[#003B29] border border-[#003B29]/15 rounded-full h-[42px] px-4 shadow-sm hover:shadow transition-all cursor-pointer active:scale-95 font-bold text-[11.5px]"
-            >
-              <span className="w-5 h-5 rounded-full bg-[#004B32] text-white flex items-center justify-center flex-shrink-0">
-                <Play className="w-2.5 h-2.5 fill-white text-white ml-0.5" />
-              </span>
-              <span>Watch Video</span>
-            </button>
           </div>
         </div>
 
-        {/* Center / Lower: Hero Cup Stage with Floating Badges */}
+        {/* Center / Lower: Hero Cup Stage */}
         <div className="relative z-10 w-full flex-1 flex flex-col items-center justify-center py-2 min-h-0">
           {/* Main Floating 3D Cup (includes transparent splash & floating coffee beans) */}
           <motion.div
@@ -214,40 +202,12 @@ export default function Hero() {
               alt="8itcafe takeaway coffee cup with dynamic coffee splash and roasted beans"
               className="w-full h-auto max-h-[38dvh] sm:max-h-[42dvh] object-contain drop-shadow-[0_24px_38px_rgba(0,0,0,0.42)]"
             />
-
-            {/* Floating Quality Badge (Top-Left, clear of cup & beans) */}
-            <motion.div
-              animate={{ y: [0, -5, 0] }}
-              transition={{ duration: 3.8, repeat: Infinity, ease: 'easeInOut', delay: 0.3 }}
-              className="absolute left-0 sm:left-2 top-[8%] bg-white/90 backdrop-blur-md border border-[#003B29]/15 rounded-full px-2.5 py-1 shadow-lg flex items-center gap-1.5 pointer-events-none"
-            >
-              <Star className="w-3 h-3 fill-[#D4A373] text-[#D4A373]" />
-              <span className="text-[10px] font-extrabold text-[#003B29] whitespace-nowrap">
-                SCA 85+ Specialty
-              </span>
-            </motion.div>
-
-            {/* Floating Terroir Badge (Bottom-Right, clear of 8itcafe logo) */}
-            <motion.div
-              animate={{ y: [0, 5, 0] }}
-              transition={{ duration: 4.2, repeat: Infinity, ease: 'easeInOut', delay: 0.6 }}
-              className="absolute right-0 sm:right-2 bottom-[6%] bg-[#00271B]/90 backdrop-blur-md border border-white/20 text-[#F5E5C9] rounded-full px-2.5 py-1 shadow-lg flex items-center gap-1.5 pointer-events-none"
-            >
-              <Sparkles className="w-3 h-3 text-[#D4A373]" />
-              <span className="text-[10px] font-extrabold whitespace-nowrap">
-                204°C Micro Roast
-              </span>
-            </motion.div>
           </motion.div>
         </div>
 
         {/* Bottom Minimal Footer Bar on the Dark Green Wave */}
-        <div className="relative z-10 w-full flex items-center justify-between px-3 pt-1 text-white/70 text-[10.5px] font-semibold tracking-wide">
-          <span className="italic opacity-85">"Ate It. Loved It. That's It."</span>
-          <span className="flex items-center gap-1.5 opacity-80 uppercase tracking-widest text-[9.5px] font-bold">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#D4A373] animate-pulse" />
-            <span>Kottakkal, KL</span>
-          </span>
+        <div className="relative z-10 w-full flex items-center justify-center px-3 pt-1 text-white/70 text-[10.5px] font-semibold tracking-wide">
+          <span className="italic opacity-85 text-center">"Ate It. Loved It. That's It."</span>
         </div>
       </div>
     </section>
