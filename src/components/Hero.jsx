@@ -6,8 +6,6 @@ import { BRAND_INFO, HERO_SLIDES } from '../data/coffeeData';
 
 // High-resolution assets
 import heroBgPlate from '../assets/hero_master_hd.jpg';
-import beanLeft from '../assets/bean_left.png';
-import beanRight from '../assets/bean_right.png';
 
 export default function Hero() {
   const { activeSlide, setIsVideoOpen } = useCafe();
@@ -21,7 +19,7 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="snap-section relative w-full h-screen overflow-hidden bg-[#F3E2C4]"
+      className="snap-section relative w-full min-h-[640px] h-[100dvh] md:h-screen overflow-hidden bg-[#F3E2C4]"
     >
       {/* ==============================================================
           DESKTOP HERO (>= md): Fullscreen Photorealistic Plate (Cup, Splash, Beans, Curve)
@@ -111,7 +109,7 @@ export default function Hero() {
       {/* ==============================================================
           MOBILE HERO (< md): Luxury Editorial, Balanced & High-Impact
           ============================================================== */}
-      <div className="md:hidden relative w-full h-[100dvh] min-h-[660px] max-h-[920px] flex flex-col justify-between pt-20 sm:pt-24 pb-4 px-4 z-10 overflow-hidden bg-[#F4E4C8]">
+      <div className="md:hidden relative w-full h-full flex flex-col justify-between pt-20 sm:pt-24 pb-4 px-4 z-10 overflow-hidden bg-[#F4E4C8]">
         {/* Warm Cream Base Gradient */}
         <div className="absolute inset-0 bg-gradient-to-b from-[#F5E6CC] via-[#F2DFBF] to-[#E8D1AE] pointer-events-none z-0" />
 
@@ -204,72 +202,38 @@ export default function Hero() {
         </div>
 
         {/* Center / Lower: Hero Cup Stage with Floating Badges */}
-        <div className="relative z-10 w-full flex-1 flex flex-col items-center justify-center -mt-2">
-          {/* Main Floating 3D Cup */}
+        <div className="relative z-10 w-full flex-1 flex flex-col items-center justify-center py-2 min-h-0">
+          {/* Main Floating 3D Cup (includes transparent splash & floating coffee beans) */}
           <motion.div
-            animate={{ y: [0, -9, 0] }}
+            animate={{ y: [0, -8, 0] }}
             transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
-            className="relative w-full max-w-[320px] xs:max-w-[350px] flex items-center justify-center"
+            className="relative w-full max-w-[300px] sm:max-w-[360px] flex items-center justify-center"
           >
             <img
               src="/hero_cup_isolated_2x.png"
               alt="8itcafe takeaway coffee cup with dynamic coffee splash and roasted beans"
-              className="w-full h-auto max-h-[360px] object-contain drop-shadow-[0_24px_38px_rgba(0,0,0,0.42)] scale-110"
+              className="w-full h-auto max-h-[38dvh] sm:max-h-[42dvh] object-contain drop-shadow-[0_24px_38px_rgba(0,0,0,0.42)]"
             />
 
-            {/* Floating Roasted Bean (Left) */}
-            <motion.img
-              src={beanLeft}
-              alt=""
-              animate={{ y: [0, -10, 0], rotate: [0, 8, 0] }}
-              transition={{ duration: 3.5, repeat: Infinity, ease: 'easeInOut' }}
-              className="absolute -left-2 top-[30%] w-8 h-8 object-contain drop-shadow-lg pointer-events-none"
-            />
-
-            {/* Floating Roasted Bean (Right) */}
-            <motion.img
-              src={beanRight}
-              alt=""
-              animate={{ y: [0, 10, 0], rotate: [0, -10, 0] }}
-              transition={{ duration: 3.8, repeat: Infinity, ease: 'easeInOut', delay: 0.5 }}
-              className="absolute -right-1 top-[36%] w-9 h-9 object-contain drop-shadow-lg pointer-events-none"
-            />
-
-            {/* Ambient Flying Coffee Beans */}
-            <motion.img
-              src={beanLeft}
-              alt=""
-              animate={{ y: [0, -12, 0], rotate: [-10, 8, -10] }}
-              transition={{ duration: 4.8, repeat: Infinity, ease: 'easeInOut' }}
-              className="absolute -left-2 top-6 w-9 h-9 object-contain pointer-events-none drop-shadow-md z-10 opacity-90"
-            />
-            <motion.img
-              src={beanRight}
-              alt=""
-              animate={{ y: [0, 10, 0], rotate: [8, -12, 8] }}
-              transition={{ duration: 4.2, repeat: Infinity, ease: 'easeInOut', delay: 0.5 }}
-              className="absolute -right-1 bottom-10 w-8 h-8 object-contain pointer-events-none drop-shadow-md z-10 opacity-90"
-            />
-
-            {/* Floating Quality Badge (Left) */}
+            {/* Floating Quality Badge (Top-Left, clear of cup & beans) */}
             <motion.div
-              animate={{ y: [0, -6, 0] }}
+              animate={{ y: [0, -5, 0] }}
               transition={{ duration: 3.8, repeat: Infinity, ease: 'easeInOut', delay: 0.3 }}
-              className="absolute -left-1 sm:left-1 top-[42%] bg-white/90 backdrop-blur-md border border-[#003B29]/15 rounded-full px-2.5 py-1 shadow-lg flex items-center gap-1.5 pointer-events-none"
+              className="absolute left-0 sm:left-2 top-[8%] bg-white/90 backdrop-blur-md border border-[#003B29]/15 rounded-full px-2.5 py-1 shadow-lg flex items-center gap-1.5 pointer-events-none"
             >
-              <Star className="w-3.5 h-3.5 fill-[#D4A373] text-[#D4A373]" />
+              <Star className="w-3 h-3 fill-[#D4A373] text-[#D4A373]" />
               <span className="text-[10px] font-extrabold text-[#003B29] whitespace-nowrap">
                 SCA 85+ Specialty
               </span>
             </motion.div>
 
-            {/* Floating Terroir Badge (Right) */}
+            {/* Floating Terroir Badge (Bottom-Right, clear of 8itcafe logo) */}
             <motion.div
-              animate={{ y: [0, 6, 0] }}
+              animate={{ y: [0, 5, 0] }}
               transition={{ duration: 4.2, repeat: Infinity, ease: 'easeInOut', delay: 0.6 }}
-              className="absolute -right-1 sm:right-1 bottom-[26%] bg-[#00271B]/90 backdrop-blur-md border border-white/20 text-[#F5E5C9] rounded-full px-2.5 py-1 shadow-lg flex items-center gap-1.5 pointer-events-none"
+              className="absolute right-0 sm:right-2 bottom-[6%] bg-[#00271B]/90 backdrop-blur-md border border-white/20 text-[#F5E5C9] rounded-full px-2.5 py-1 shadow-lg flex items-center gap-1.5 pointer-events-none"
             >
-              <Sparkles className="w-3.5 h-3.5 text-[#D4A373]" />
+              <Sparkles className="w-3 h-3 text-[#D4A373]" />
               <span className="text-[10px] font-extrabold whitespace-nowrap">
                 204°C Micro Roast
               </span>
