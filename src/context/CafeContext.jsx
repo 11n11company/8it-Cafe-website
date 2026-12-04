@@ -8,7 +8,8 @@ export function CafeProvider({ children }) {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isVideoOpen, setIsVideoOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [isMenuModalOpen, setIsMenuModalOpen] = useState(false);
+  const isMenuModalOpen = false;
+  const setIsMenuModalOpen = () => {};
   const [activeSlide, setActiveSlide] = useState(0);
   const [toastMessage, setToastMessage] = useState(null);
 

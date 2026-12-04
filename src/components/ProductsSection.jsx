@@ -88,13 +88,10 @@ const CATEGORIES = [
 ];
 
 export default function ProductsSection() {
-  const { setIsMenuModalOpen, showToast } = useCafe();
+  const { setIsMenuModalOpen } = useCafe();
 
-  const handleCategoryClick = (category) => {
+  const handleCategoryClick = () => {
     setIsMenuModalOpen(true);
-    if (showToast) {
-      showToast(`Exploring ${category.title}`);
-    }
   };
 
   return (
