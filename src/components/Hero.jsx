@@ -154,27 +154,28 @@ export default function Hero() {
           />
         </div>
 
-        {/* Top: Mobile Editorial Header + Paired Action Buttons */}
-        <div className="relative z-10 flex flex-col items-center text-center max-w-full">
-          {/* Subtitle Badge */}
-          <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#003B29]/10 border border-[#003B29]/10 text-[#003B29] text-[10.5px] font-extrabold uppercase tracking-[0.16em] mb-2 shadow-xs backdrop-blur-xs">
+        {/* Top: Mobile Editorial Header + Primary CTA */}
+        <div className="relative z-10 flex flex-col items-center text-center max-w-full pt-2">
+          {/* Clean Editorial Eyebrow (no AI-style pill) */}
+          <div className="inline-flex items-center gap-2.5 text-[#003B29]/80 text-[10.5px] font-extrabold uppercase tracking-[0.22em] mb-2.5">
+            <span className="w-5 h-[1.5px] bg-[#003B29]/40 rounded-full" />
             <span>{BRAND_INFO.heroSubtitle}</span>
-            <span className="font-bold">—</span>
+            <span className="w-5 h-[1.5px] bg-[#003B29]/40 rounded-full" />
           </div>
 
           {/* Display Heading */}
-          <h1 className="font-heading font-black text-[38px] xs:text-[44px] leading-[0.92] tracking-[-0.035em] text-[#003B29] mb-1.5">
+          <h1 className="font-heading font-black text-[38px] xs:text-[44px] leading-[0.92] tracking-[-0.035em] text-[#003B29] mb-2">
             <span className="block">Premium</span>
             <span className="block text-[#004B32]">Coffee</span>
           </h1>
 
           {/* Editorial Tagline */}
-          <p className="text-[13px] xs:text-[14px] font-semibold text-[#4A6455] max-w-[280px] leading-snug mb-4">
+          <p className="text-[13px] xs:text-[14px] font-semibold text-[#4A6455] max-w-[280px] leading-snug mb-6">
             Rich aroma. Bold flavor. A better you.
           </p>
 
           {/* Primary Explore CTA */}
-          <div className="flex items-center justify-center z-20">
+          <div className="flex items-center justify-center mt-1 z-20">
             <button
               onClick={scrollToProducts}
               className="inline-flex items-center bg-[#003B29] hover:bg-[#00271B] text-white rounded-full h-[42px] pl-5 pr-1.5 py-1 shadow-lg hover:shadow-xl transition-all cursor-pointer group active:scale-95"
